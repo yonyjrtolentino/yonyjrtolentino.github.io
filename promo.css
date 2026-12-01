@@ -61,7 +61,7 @@ p { margin: 0; }
   transition: background .3s ease, border-color .3s ease; border-bottom: 1px solid transparent; }
 .top.solid { background: rgba(2, 21, 20, .78); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); border-color: var(--line2); }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--fg); text-decoration: none; margin-inline-end: auto; min-width: 0; }
-.brand img { width: 32px; height: 32px; border-radius: 9px; }
+.brand img { width: 32px; height: 32px; border-radius: 9px; flex: none; }
 .brand span { font: 900 .82rem/1 "Montserrat", "Arial Black", sans-serif; letter-spacing: .2em; white-space: nowrap; }
 .brand b { color: var(--accent); }
 .nav { display: flex; gap: 4px; }
@@ -76,7 +76,9 @@ p { margin: 0; }
 .progress { position: absolute; inset: auto 0 -1px; height: 2px; overflow: hidden; }
 .progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--live)); transform-origin: 0 50%; transform: scaleX(0); }
 [dir="rtl"] .progress i { transform-origin: 100% 50%; }
-@media (max-width: 899px) { .nav a:not(.keep) { display: none; } .brand span { display: none; } .lang select { max-width: 112px; } }
+@media (max-width: 899px) { .nav a:not(.keep) { display: none; } .brand span { display: none; } .lang select { max-width: 112px; }
+  /* 1.0.27: en el móvil el logo ya no se encoge (quedaba en 22 px de ancho). */
+  .top { gap: 8px; } .brand { flex: none; } }
 @media (max-width: 380px) { .top .btn-sm { display: none; } }
 
 /* ---------------------------------------------------------------- héroe */
@@ -450,3 +452,31 @@ html.fx .social.seen .sc:nth-child(5) { transition-delay: .32s, .32s, 0s, 0s, 0s
   .bk-hero { grid-template-columns: 1.3fr 1fr; padding-top: 70px; }
   .bk-two { grid-template-columns: 1.3fr 1fr; }
 }
+
+/* ---------------------------------------------------------------- descargar.html (1.0.27) */
+.dl-go { min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 24px var(--padR) 24px var(--padL); text-align: center; }
+.dl-go img { width: 96px; height: 96px; border-radius: 24px; }
+.dl-go h1 { font: 900 clamp(1.6rem, 7vw, 2.4rem)/1.1 var(--display); letter-spacing: .12em; }
+.dl-go h1 b { color: var(--accent); }
+.dl-go p { color: var(--dim); }
+
+/* ---------- Navidad (navidad.js la activa del 25 de noviembre al 7 de enero) ---------- */
+.xm-lights { position: absolute; inset-inline: 0; top: 100%; height: 30px; pointer-events: none; overflow: hidden;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='24'%3E%3Cpath d='M0 2 Q46 38 92 2' fill='none' stroke='%232E4A3F' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x 0 0 / 92px 24px; }
+.xm-lights.xm-fixed { position: fixed; top: env(safe-area-inset-top, 0px); z-index: 30; }
+.xm-lights i { position: absolute; width: 9px; height: 13px; border-radius: 50% 50% 46% 46% / 42% 42% 58% 58%; background: var(--c);
+  box-shadow: 0 0 6px 1px var(--c), 0 0 16px 3px color-mix(in srgb, var(--c) 45%, transparent); animation: xmTw 3.6s ease-in-out infinite; }
+.xm-lights i::before { content: ""; position: absolute; top: -3px; left: 2.5px; width: 4px; height: 4px; border-radius: 1px; background: #55625C; }
+.xm-lights i::after { content: ""; position: absolute; top: 3px; left: 2px; width: 3px; height: 3px; border-radius: 50%; background: rgba(255, 255, 255, .6); }
+@keyframes xmTw { 0%, 100% { opacity: 1; } 50% { opacity: .55; filter: brightness(.75); } }
+.xm-capped, .brand span.xm-capped { position: relative; display: inline-block; flex: none; line-height: 0; }
+.xm-hat { position: absolute; pointer-events: none; width: 108%; left: -2%; top: -46%; height: auto; border-radius: 0 !important; box-shadow: none !important;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .35)); transform: rotate(-6deg); }
+.brand .xm-hat { width: 118%; height: auto; left: -6%; top: -52%; }
+.hub .xm-hat, .iris .xm-hat, .dl-go .xm-hat { height: auto; }
+.xm-hi { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 7px 14px; border-radius: 99px; font: 800 .9rem/1.2 var(--body);
+  color: #fff; background: linear-gradient(180deg, rgba(227, 32, 46, .9), rgba(156, 14, 27, .9)); border: 1px solid rgba(255, 214, 10, .55);
+  box-shadow: 0 6px 22px rgba(227, 32, 46, .35); width: fit-content; }
+.dl-go .xm-hi { margin: 0 auto; }
+.xm-snow { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 25; }
+@media (prefers-reduced-motion: reduce) { .xm-lights i { animation: none; } }
