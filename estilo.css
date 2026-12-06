@@ -30,3 +30,26 @@ label{font-weight:700;display:block;margin:12px 0 6px}
 footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
 footer .bar{justify-content:center;text-align:center}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:8px;vertical-align:middle}
+/* Ayuda «Cómo se hace» (vídeos de la app con sus pasos) */
+.btn-2{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.buscar input{font-size:16px;padding:12px 16px;border-radius:999px;margin:6px 0 2px}
+.como-indice{display:flex;flex-wrap:wrap;margin:12px 0 0}
+.como-indice .chip{text-decoration:none;color:var(--fg)}
+.como-grupo{margin:28px 0 4px;font-size:14px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim)}
+details.como{padding:0;overflow:hidden;scroll-margin-top:96px}
+details.como summary{padding:14px 18px;font-size:17px}
+details.como[open] summary{border-bottom:1px solid var(--line)}
+.como-cuerpo{display:grid;grid-template-columns:minmax(0,250px) 1fr;gap:24px;padding:18px;align-items:start}
+.como-tel{position:sticky;top:78px;border-radius:30px;padding:6px;background:#000;box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(0,0,0,.22)}
+.como-tel video{display:block;width:100%;aspect-ratio:720/1560;height:auto;border-radius:25px;background:#000}
+.como-texto>p:first-child{margin-top:0;font-size:17px}
+.pasos{list-style:none;padding:0;margin:12px 0}
+.pasos li{margin:7px 0}
+.pasos button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:flex-start;width:100%;padding:10px 12px;border-radius:14px;border:1px solid var(--line);line-height:1.45;transition:background .2s,border-color .2s}
+.pasos .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--chip);color:var(--fg);transition:background .2s,color .2s}
+.pasos li.on button{background:color-mix(in srgb,var(--accent) 14%,transparent);border-color:var(--accent)}
+.pasos li.on .n{background:var(--accent);color:var(--accent-ink)}
+.pasos button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:640px){.como-indice{display:none}.como-cuerpo{grid-template-columns:1fr;gap:16px;padding:14px}.como-tel{position:static;width:min(250px,78vw);margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.pasos button,.pasos .n{transition:none}}
