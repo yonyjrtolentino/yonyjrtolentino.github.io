@@ -1,0 +1,55 @@
+:root{--bg:#f6faf8;--fg:#06140f;--dim:#3c5a4f;--card:#ffffff;--line:rgba(6,20,15,.10);--accent:#08a86b;--accent-ink:#ffffff;--chip:#e7f5ef}
+@media (prefers-color-scheme: dark){:root{--bg:#000;--fg:#F5FFFA;--dim:#a9c7bc;--card:#0b1411;--line:rgba(255,255,255,.12);--accent:#10D188;--accent-ink:#00140c;--chip:#0f2a20}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,Roboto,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:880px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:.08em;text-decoration:none;color:var(--fg);margin-right:auto}
+.brand span{color:var(--accent)}
+nav a{color:var(--dim);text-decoration:none;font-weight:600;font-size:14px;margin-left:12px}
+main{max-width:880px;margin:0 auto;padding:8px 16px 64px}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.15;margin:28px 0 8px;letter-spacing:-.02em}
+h2{font-size:22px;margin:40px 0 12px;scroll-margin-top:110px}
+h3{font-size:18px;margin:22px 0 6px}
+.lead{color:var(--dim);font-size:18px;margin:0 0 20px}
+.meta{color:var(--dim);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:12px 0}
+.grid .card{margin:0}
+.card h3{margin-top:4px}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:800;text-decoration:none;border-radius:999px;padding:12px 20px;border:0;font-size:16px;cursor:pointer}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;margin:0 6px 6px 0}
+ol,ul{padding-left:22px}
+li{margin:6px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+textarea,input{width:100%;font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+label{font-weight:700;display:block;margin:12px 0 6px}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+footer .bar{justify-content:center;text-align:center}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:8px;vertical-align:middle}
+/* Ayuda «Cómo se hace» (vídeos de la app con sus pasos) */
+.btn-2{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.buscar input{font-size:16px;padding:12px 16px;border-radius:999px;margin:6px 0 2px}
+.como-indice{display:flex;flex-wrap:wrap;margin:12px 0 0}
+.como-indice .chip{text-decoration:none;color:var(--fg)}
+.como-grupo{margin:28px 0 4px;font-size:14px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim)}
+details.como{padding:0;overflow:hidden;scroll-margin-top:96px}
+details.como summary{padding:14px 18px;font-size:17px}
+details.como[open] summary{border-bottom:1px solid var(--line)}
+.como-cuerpo{display:grid;grid-template-columns:minmax(0,250px) 1fr;gap:24px;padding:18px;align-items:start}
+.como-tel{position:sticky;top:78px;border-radius:30px;padding:6px;background:#000;box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(0,0,0,.22)}
+.como-tel video{display:block;width:100%;aspect-ratio:720/1560;height:auto;border-radius:25px;background:#000}
+.como-texto>p:first-child{margin-top:0;font-size:17px}
+.pasos{list-style:none;padding:0;margin:12px 0}
+.pasos li{margin:7px 0}
+.pasos button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:12px;align-items:flex-start;width:100%;padding:10px 12px;border-radius:14px;border:1px solid var(--line);line-height:1.45;transition:background .2s,border-color .2s}
+.pasos .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--chip);color:var(--fg);transition:background .2s,color .2s}
+.pasos li.on button{background:color-mix(in srgb,var(--accent) 14%,transparent);border-color:var(--accent)}
+.pasos li.on .n{background:var(--accent);color:var(--accent-ink)}
+.pasos button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:640px){.como-indice{display:none}.como-cuerpo{grid-template-columns:1fr;gap:16px;padding:14px}.como-tel{position:static;width:min(250px,78vw);margin:0 auto}}
+@media (prefers-reduced-motion:reduce){.pasos button,.pasos .n{transition:none}}

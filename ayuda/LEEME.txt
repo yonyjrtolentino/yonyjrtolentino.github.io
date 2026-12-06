@@ -1,0 +1,10 @@
+Ayuda de la web: «Cómo se hace, paso a paso»
+
+Sube estos archivos a la web (yonisstream.com), en el mismo sitio que los demás, manteniendo la carpeta «ayuda»:
+  ayuda.html          (reemplaza al actual)
+  estilo.css          (reemplaza al actual: lleva los estilos nuevos al final)
+  ayuda/como.js       (los pasos que se iluminan, el salto al tocar un paso y el buscador)
+  ayuda/como-*.mp4    (19 vídeos cortos, 720 × 1560, sin sonido)
+  ayuda/como-*.jpg    (la portada de cada vídeo)
+
+Cada pregunta tiene su enlace directo, por ejemplo: https://yonisstream.com/ayuda.html#como-recortar
