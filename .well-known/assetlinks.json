@@ -1,0 +1,17 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.yonis.stream",
+      "sha256_cert_fingerprints": [
+        "AF:39:72:E1:1D:3E:0A:CE:13:6E:B9:56:64:DD:B1:87:5D:65:EE:07:B5:F4:CC:57:E4:DF:A8:78:5E:E2:C0:83",
+        "BD:DF:5D:1A:88:40:15:8F:F3:87:8D:6E:FC:2B:9F:5C:78:A1:A6:0D:1A:43:E5:20:AF:6E:1F:4D:4F:C0:F2:80",
+        "33:33:82:99:1C:43:78:C1:D2:43:4C:A5:D4:A4:91:C0:F3:5B:DB:DF:60:E4:6D:64:EE:72:B3:1A:74:F9:F0:4A"
+      ]
+    }
+  }
+]
